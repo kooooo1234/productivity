@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import ca.uhn.fhir.jpa.dao.DaoMethodOutcome;
+import ca.uhn.fhir.jpa.dao.IDaoListener;
 import ca.uhn.fhir.jpa.entity.TagTypeEnum;
 import ca.uhn.fhir.model.api.IQueryParameterType;
 import ca.uhn.fhir.model.api.TagList;
@@ -28,7 +29,7 @@ import edu.gatech.i3l.jpa.model.omop.ext.ConditionFhirExtTable;
 @Transactional(propagation = Propagation.REQUIRED)
 public class ConditionFhirResourceDao extends BaseFhirResourceDao<Condition> {
 
-	private static final org.slf4j.Logger ourLog = org.slf4j.LoggerFactory.getLogger(PatientFhirResourceDao.class);
+	private static final org.slf4j.Logger ourLog = org.slf4j.LoggerFactory.getLogger(ConditionFhirResourceDao.class);
 
 	@PersistenceContext(type = PersistenceContextType.TRANSACTION)
 	private EntityManager myEntityManager;
@@ -37,6 +38,12 @@ public class ConditionFhirResourceDao extends BaseFhirResourceDao<Condition> {
 		setResourceTable(ConditionFhirExtTable.class);
 	}
 	
+	@Override
+	public void registerDaoListener(IDaoListener theListener) {
+		// TODO Auto-generated method stub
+		
+	}
+
 	@Override
 	public void addTag(IdDt arg0, TagTypeEnum arg1, String arg2, String arg3,
 			String arg4) {
