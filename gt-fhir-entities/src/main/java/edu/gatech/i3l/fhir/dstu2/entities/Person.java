@@ -29,7 +29,6 @@ import ca.uhn.fhir.model.dstu2.valueset.AddressUseEnum;
 import ca.uhn.fhir.model.dstu2.valueset.AdministrativeGenderEnum;
 import ca.uhn.fhir.model.primitive.DateDt;
 import ca.uhn.fhir.model.primitive.DateTimeDt;
-import ca.uhn.fhir.model.primitive.IdDt;
 import ca.uhn.fhir.model.primitive.InstantDt;
 
 @Entity
@@ -133,10 +132,6 @@ public class Person extends BaseResourceEntity{
 	
 	public void setConditions(Set<ConditionOccurrence> conditions) {
 		this.conditions = conditions;
-	}
-
-	public IdDt getIdDt() {
-		return new IdDt(getResourceType(), id);
 	}
 
 	public Integer getYearOfBirth() {
@@ -246,7 +241,7 @@ public class Person extends BaseResourceEntity{
 	@Override
 	public Patient getRelatedResource() {
 		Patient patient = new Patient();
-		patient.setId(new IdDt(this.getResourceType(), String.valueOf(this.getId()), String.valueOf(this.getVersion())));
+		patient.setId(this.getIdDt());
 		
 		Calendar calendar = Calendar.getInstance();
 		calendar.set(this.yearOfBirth, this.monthOfBirth, this.dayOfBirth);
@@ -288,14 +283,9 @@ public class Person extends BaseResourceEntity{
 		return RESOURCE_TYPE;
 	}
 
-	public Class<? extends IResource> getRelatedResourceType() {
-		return Patient.class;
-	}
-
 	@Override
 	public FhirVersionEnum getFhirVersion() {
-		// TODO Auto-generated method stub
-		return null;
+		return FhirVersionEnum.DSTU2;
 	}
 
 	@Override
